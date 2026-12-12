@@ -17,17 +17,20 @@ for %%F in ("%USERPROFILE%\Downloads\*.gguf") do (
     goto :FOUND
 )
 
-:NOT_FOUND
 echo [!] Aucun fichier .gguf trouve dans ce dossier ni dans Telechargements.
-set /p MODEL_PATH="Glisse ici ton fichier .gguf (40 Go) et appuie sur Entree : "
-set MODEL_PATH=%MODEL_PATH:"=%
+set /p "MODEL_PATH=Glisse ici ton fichier .gguf et appuie sur Entree : "
+set "MODEL_PATH=%MODEL_PATH:"=%"
+if not exist "%MODEL_PATH%" (
+    echo [X] Fichier introuvable : "%MODEL_PATH%"
+    pause
+    exit /b 1
+)
 
 :FOUND
 echo [+] Modele detecte : %MODEL_PATH%
 echo [+] Lancement sur http://127.0.0.1:8080 ...
 echo.
 
-:: Lance llama-server avec CORS active pour GitHub Pages et dechargement GPU auto (-ngl 99)
-llama-server.exe -m "%MODEL_PATH%" --host 127.0.0.1 --port 8080 -c 4096 -ngl 99 --cors-allow-origin "*"
-
+llama-server.exe -m "%MODEL_PATH%" --host 127.0.0.1 --port 8080 -c 2048 -ngl 12 -t 16
+echo.
 pause
