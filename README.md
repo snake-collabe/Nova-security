@@ -1,6 +1,6 @@
 # NOVA AI — Dépôt complet GitHub Pages
 
-Tous les fichiers de ce dossier vont **directement à la racine de ton dépôt GitHub (`You-Nova-`)** :
+Tous les fichiers de ce dossier vont **directement à la racine de ton dépôt GitHub (`Nova-security`)** :
 - `index.html` : Interface web NOVA AI avec boutons de téléchargement intégrés pour `LANCER-MOTEUR.bat` et `patch_hexstrike.py`.
 - `sw.js` : Service Worker (`nova-agent-v7`) pour la mise en cache hors ligne de tous les fichiers.
 - `manifest.webmanifest` & `icon.svg` : Configuration PWA du site.
